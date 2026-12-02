@@ -5,6 +5,9 @@ BRAINVISA_FIND_PACKAGE( brainvisa-share REQUIRED )
 BRAINVISA_FIND_PACKAGE( axon REQUIRED )
 BRAINVISA_PROJECT()
 
+cmake_policy( SET CMP0094 NEW )
+find_package( brainvisa-cmake REQUIRED )
+
 BRAINVISA_DEPENDENCY( RUN DEPENDS "axon" RUN "= ${axon_VERSION}" )
 BRAINVISA_DEPENDENCY( RUN RECOMMENDS "anatomist-gpl" RUN "= ${anatomist-gpl_VERSION}" )
 BRAINVISA_DEPENDENCY( DEV RECOMMENDS "anatomist-gpl" DEV "= ${anatomist-gpl_VERSION}" )
@@ -33,7 +36,7 @@ set( CONSTEL_ATLAS_DOWNLOAD_SOURCE "https://brainvisa.info/download/data" CACHE 
 set( get_models_cmd
   "${CMAKE_CURRENT_SOURCE_DIR}/scripts/bv_get_constel_atlas.py" )
 add_custom_target( get-constel-atlas ALL
-  COMMAND "${PYTHON_HOST_EXECUTABLE}" "${get_models_cmd}" "-o" "${CMAKE_BINARY_DIR}/share/constellation-${BRAINVISA_PACKAGE_VERSION_MAJOR}.${BRAINVISA_PACKAGE_VERSION_MINOR}" "-i" "${CONSTEL_ATLAS_DOWNLOAD_SOURCE}"
+  COMMAND "${Python_EXECUTABLE}" "${get_models_cmd}" "-o" "${CMAKE_BINARY_DIR}/share/constellation-${BRAINVISA_PACKAGE_VERSION_MAJOR}.${BRAINVISA_PACKAGE_VERSION_MINOR}" "-i" "${CONSTEL_ATLAS_DOWNLOAD_SOURCE}"
   "--timeout" "5" "--silent" "--check"
   )
 add_custom_target( install-constel-atlas
